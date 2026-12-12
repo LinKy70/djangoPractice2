@@ -1,0 +1,60 @@
+{% extends 'design/base.html' %}
+
+{% block content %}
+<style>
+    .done_grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 20px;
+    }
+    .done_card {
+        border: 1px solid #ddd;
+        padding: 15px;
+        border-radius: 8px;
+        background: #fff;
+    }
+    .done_card img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 10px;
+    }
+    .counter {
+        background-color: #e3f2fd;
+        padding: 10px 15px;
+        border-radius: 5px;
+        font-size: 18px;
+        display: inline-block;
+        font-weight: bold;
+    }
+</style>
+
+    <h1>Добро пожаловать в Design.pro!</h1>
+    
+    <!-- Счетчик заявок в работе -->
+    <div class="counter">
+        Заявок в работе: {{ in_progress_count }}
+    </div>
+
+    <h2>Последние работы</h2>
+    
+    <div class="done_grid">
+        {% for app in done_apps %}
+            <div class="done_card">
+                {% if app.design_image %}
+                    <img src="{{ app.design_image.url }}" alt="Дизайн">
+                {% else %}
+                    <p style="color: #999;">[Нет фото]</p>
+                {% endif %}
+                
+                <h3>{{ app.title }}</h3>
+                <p><strong>Категория:</strong> {{ app.category.name }}</p>
+                <p><strong>Дата:</strong> {{ app.created_at|date:"d.m.Y" }}</p>
+            </div>
+        {% empty %}
+            <p>Пока нет заявок.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

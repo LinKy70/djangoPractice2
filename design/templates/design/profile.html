@@ -1,0 +1,62 @@
+{% extends 'design/base.html' %}
+
+{% block content %}
+<style>
+    *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    .app_grid{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .application_card{
+        border: 1px solid, black;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        padding-bottom: 10px;
+    }
+</style>
+    <h2>Мои заявки</h2>
+    
+    <p>
+        <a href="{% url 'app_create' %}">Создать заявку</a>
+    </p>
+
+    <!-- Фильтры -->
+    <div style="margin-bottom: 20px;">
+        <strong>Фильтр по статусу:</strong>
+        <a href="{% url 'profile' %}">Все</a> | 
+        <a href="?status=new">Новые</a> | 
+        <a href="?status=in_progress">В работе</a> | 
+        <a href="?status=done">Выполненные</a>
+    </div>
+
+    <!-- Таблица заявок -->
+    <div class="app_grid">
+    {% for app in applications %}
+    <article class="application_card">
+        <h2>{{ app.title }}</h2>
+        <p>{{ app.description|truncatechars:50 }}</p>
+        <p>{{ app.category.name }}</p>
+        <p>{{ app.get_status_display }}</p>
+        <a href="{% url 'app_delete' app.pk %}" style="color: red;">Удалить</a>
+            {% if app.status == 'new' %}
+                {% else %}
+                    -
+                {% endif %}
+    </article>
+    {% empty %}
+    </div>
+    
+        <p>У вас пока нет заявок</p>
+    {% endfor %}
+{% endblock %}
+
