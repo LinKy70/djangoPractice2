@@ -74,7 +74,7 @@ class ApplicationListView(ListView):
     def get_queryset(self):
         return Application.objects.all().order_by('-created_at')[:4]
 
-    def get_context_data(self, **kwargs):  # <--- ДОБАВИТЬ СЧЕТЧИК
+    def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['in_progress_count'] = Application.objects.filter(status='in_progress').count()
         return context
