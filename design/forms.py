@@ -77,3 +77,4 @@ class ApplicationForm(forms.ModelForm):
         #     if not photo.name.lower().endswith(('.jpg', '.jpeg', '.png', '.bmp')):
         #         raise forms.ValidationError("Допустимые форматы: jpg, jpeg, png, bmp.")
         # return photo
+        
