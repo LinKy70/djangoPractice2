@@ -78,3 +78,4 @@ class ApplicationListView(ListView):
         context = super().get_context_data(**kwargs)
         context['in_progress_count'] = Application.objects.filter(status='in_progress').count()
         return context
+
