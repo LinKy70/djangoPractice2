@@ -10,3 +10,5 @@ class CategoryAdmin(admin.ModelAdmin):
 class ApplicationAdmin(admin.ModelAdmin):
     list_display = ('title', 'category', 'status', 'created_at', 'user')
     search_fields = ('title', 'description')
+
+
